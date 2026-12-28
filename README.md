@@ -12,6 +12,14 @@ python3 -m http.server 8080
 
 Buka `http://localhost:8080`.
 
+## OCR
+
+Tool OCR membaca teks dari gambar (PNG, JPEG, WEBP) dan PDF (bahasa Indonesia/Inggris). File tidak diunggah; mesin OCR dan data bahasa diunduh dari CDN saat dipakai. Akurasi menurun untuk tulisan tangan, foto buram/miring, dan tabel rumit.
+
+## Edit Teks PDF
+
+Klik baris teks di halaman, ketik penggantinya, lalu simpan. Halaman tanpa lapisan teks (scan) dibaca dengan OCR. Teks lama hanya ditutup warna latar dan masih tersimpan di dalam file, jadi ini bukan alat redaksi. Font diganti dengan font PDF standar (karakter Latin saja), paragraf tidak menyesuaikan otomatis, dan teks miring tidak bisa diedit.
+
 ## Verifikasi
 
 ```sh

@@ -83,8 +83,18 @@
       <button class="nav-btn" onclick="window.showPage('pdf-split', this)">
         <i class="fa-solid fa-scissors" style="color:#8b5cf6"></i> Split
       </button>
+      <button class="nav-btn" onclick="window.showPage('pdf-edit', this)">
+        <i class="fa-solid fa-pen-to-square" style="color:#8b5cf6"></i> Edit Teks
+      </button>
       <button class="nav-btn" onclick="window.showPage('pdf-rotate', this)">
         <i class="fa-solid fa-rotate-right" style="color:#ef4444"></i> Rotate
+      </button>
+    </div>
+    <!-- OCR -->
+    <div class="nav-group">
+      <span class="nav-label"><i class="fa-solid fa-font"></i> OCR</span>
+      <button class="nav-btn" onclick="window.showPage('ocr', this)">
+        <i class="fa-solid fa-file-lines" style="color:#8b5cf6"></i> Gambar/PDF ke Teks
       </button>
     </div>
   </nav>
@@ -893,6 +903,124 @@
       </div>
     </section>
 
+    <!-- ─────────────────────────────────────────
+         PAGE: OCR
+    ───────────────────────────────────────── -->
+    <section id="page-ocr" class="page-section">
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <div class="page-hero-badge" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)"><i class="fa-solid fa-file-lines"></i></div>
+          <h2 class="page-hero-title">OCR Gambar &amp; PDF</h2>
+          <p class="page-hero-desc">Ambil teks dari gambar atau PDF hasil scan. File diproses di browser; hanya mesin OCR dan data bahasa yang diunduh dari CDN.</p>
+          <button class="btn-hero-select" style="background:#8b5cf6" onclick="document.getElementById('ocrInput').click()">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i> Pilih Gambar / PDF
+          </button>
+        </div>
+      </div>
+      <div class="tool-box" style="display: none;">
+        <div class="loader-overlay" id="ocrLoader">
+          <i class="fa-solid fa-spinner fa-spin" style="color:#8b5cf6"></i>
+          <span id="ocrLoaderText" role="status">Memproses...</span>
+          <button class="btn-outline" style="margin-top:1rem" onclick="Ocr.cancel()">Batalkan</button>
+        </div>
+
+        <input type="file" id="ocrInput" accept="image/png,image/jpeg,image/webp,.pdf" style="display:none" onchange="Ocr.upload(event)">
+
+        <div class="dropzone" id="ocrDropzone">
+          <div class="drop-circle" style="--hover-color:#8b5cf6" tabindex="0" role="button" aria-label="Pilih gambar atau PDF untuk OCR" onclick="document.getElementById('ocrInput').click()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); document.getElementById('ocrInput').click(); }">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Pilih File<br><small>gambar / PDF</small></span>
+          </div>
+        </div>
+
+        <div class="grid-container" id="ocrWorkspace" style="flex-direction:column;align-items:stretch;gap:.75rem">
+          <strong id="ocrFileName" style="overflow-wrap:anywhere"></strong>
+          <div>
+            <label for="ocrLang" class="control-label"><i class="fa-solid fa-language" style="color:#8b5cf6"></i> Bahasa Dokumen</label>
+            <select id="ocrLang" class="select-field">
+              <option value="ind" selected>Indonesia</option>
+              <option value="eng">Inggris</option>
+              <option value="ind+eng">Indonesia + Inggris</option>
+            </select>
+          </div>
+          <label for="ocrResult" class="control-label">Hasil Teks</label>
+          <textarea id="ocrResult" class="select-field" rows="14" style="width:100%;resize:vertical;font-family:ui-monospace,monospace" placeholder="Tekan &quot;Baca Teks&quot; untuk memulai."></textarea>
+        </div>
+
+        <div class="tool-footer">
+          <button class="btn-outline" onclick="document.getElementById('ocrInput').click()">Pilih File Lain</button>
+          <div class="footer-actions">
+            <button class="btn-trash" onclick="Ocr.clear()" aria-label="Hapus semua" title="Hapus semua"><i class="fa-solid fa-trash"></i></button>
+            <button class="btn-outline" id="btnOcrCopy" onclick="Ocr.copy()" disabled>Salin</button>
+            <button class="btn-outline" id="btnOcrDownload" onclick="Ocr.download()" disabled>Unduh .txt</button>
+            <button class="btn-primary" id="btnOcrProcess" onclick="Ocr.process()" disabled>
+              <i class="fa-solid fa-font"></i> Baca Teks
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────
+         PAGE: EDIT TEKS PDF
+    ───────────────────────────────────────── -->
+    <section id="page-pdf-edit" class="page-section">
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <div class="page-hero-badge" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)"><i class="fa-solid fa-pen-to-square"></i></div>
+          <h2 class="page-hero-title">Edit Teks PDF</h2>
+          <p class="page-hero-desc">Klik baris teks di halaman lalu ketik penggantinya. Teks lama hanya ditutup, masih tersimpan di dalam file, jadi jangan dipakai untuk menyembunyikan data rahasia.</p>
+          <button class="btn-hero-select" style="background:#8b5cf6" onclick="document.getElementById('editInput').click()">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i> Pilih PDF
+          </button>
+        </div>
+      </div>
+      <div class="tool-box" style="display: none;">
+        <div class="loader-overlay" id="editLoader">
+          <i class="fa-solid fa-spinner fa-spin" style="color:#8b5cf6"></i>
+          <span id="editLoaderText" role="status">Memproses...</span>
+        </div>
+
+        <input type="file" id="editInput" accept=".pdf" style="display:none" onchange="PdfEdit.upload(event)">
+
+        <div class="dropzone" id="editDropzone">
+          <div class="drop-circle" style="--hover-color:#8b5cf6" tabindex="0" role="button" aria-label="Pilih PDF untuk diedit" onclick="document.getElementById('editInput').click()" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); document.getElementById('editInput').click(); }">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Pilih PDF<br><small>untuk diedit</small></span>
+          </div>
+        </div>
+
+        <div class="grid-container" id="editWorkspace" style="flex-direction:column;align-items:stretch;gap:.75rem">
+          <div style="display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <button class="btn-outline" id="btnEditPrev" onclick="PdfEdit.go(-1)" aria-label="Halaman sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+              <span id="editPageTxt">1 / 1</span>
+              <button class="btn-outline" id="btnEditNext" onclick="PdfEdit.go(1)" aria-label="Halaman berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <label class="control-label">Bahasa OCR (halaman scan)
+              <select id="editLang" class="select-field">
+                <option value="ind" selected>Indonesia</option>
+                <option value="eng">Inggris</option>
+                <option value="ind+eng">Indonesia + Inggris</option>
+              </select>
+            </label>
+          </div>
+          <p id="editNote" style="margin:0;font-size:.85rem"></p>
+          <div class="edit-stage" id="editStage"></div>
+        </div>
+
+        <div class="tool-footer">
+          <button class="btn-outline" onclick="document.getElementById('editInput').click()">Pilih PDF Lain</button>
+          <div class="footer-actions">
+            <button class="btn-trash" onclick="PdfEdit.clear()" aria-label="Hapus semua" title="Hapus semua"><i class="fa-solid fa-trash"></i></button>
+            <button class="btn-primary" id="btnEditDownload" onclick="PdfEdit.process()" disabled>
+              <i class="fa-solid fa-download"></i> Simpan PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div><!-- /main-card -->
 </main>
 
@@ -991,6 +1119,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
 
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 <!-- App Scripts -->
 <script src="js/app.js"></script>
 <script src="js/img-compress.js"></script>
@@ -999,5 +1129,7 @@
 <script src="js/pdf-sign.js"></script>
 <script src="js/pdf-tools.js"></script>
 <script src="js/pdf-compress.js"></script>
+<script src="js/ocr.js"></script>
+<script src="js/pdf-edit.js"></script>
 </body>
 </html>

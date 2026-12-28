@@ -268,7 +268,9 @@ document.addEventListener('DOMContentLoaded', function () {
     ['mergeDropzone', 'mergeInput'],
     ['splitDropzone', 'splitInput'],
     ['rotDropzone', 'rotInput'],
-    ['pcDropzone', 'pcInput']
+    ['pcDropzone', 'pcInput'],
+    ['ocrDropzone', 'ocrInput'],
+    ['editDropzone', 'editInput']
   ];
   for (const [dz, inp] of pairs) {
     window.enableFileDrop(dz, inp);

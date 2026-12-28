@@ -180,7 +180,7 @@ html.dark body, body.dark {
   padding: 0.5rem;
   display: flex;
   gap: 0.75rem;
-  overflow-x: auto;
+  flex-wrap: wrap;
   align-items: center;
   margin-bottom: 1.25rem;
   box-shadow: 0 1px 4px rgba(0,0,0,0.05);
@@ -190,11 +190,11 @@ html.dark body, body.dark {
 
 .nav-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   padding: 0.35rem;
   border-radius: 0.75rem;
-  flex-shrink: 0;
 }
 
 .nav-group.image-group {
@@ -1535,3 +1535,13 @@ html.dark body, body.dark {
 }
 .dark .pc-level-card.active { background: rgba(14,165,233,0.12); border-color: #38bdf8; }
 
+
+/* === Edit Teks PDF === */
+.edit-stage { position: relative; width: 100%; max-width: 900px; margin: 0 auto; container-type: inline-size; box-shadow: 0 2px 16px rgba(0,0,0,0.15); }
+.edit-line {
+  position: absolute; margin: 0; padding: 0; border: none; border-radius: 0; line-height: 1;
+  background: transparent; color: transparent; caret-color: var(--fg);
+  outline: 1px dashed rgba(139,92,246,0.45); cursor: text;
+}
+.edit-line.changed, .edit-line:focus { background: var(--bg); color: var(--fg); }
+.edit-line:focus { outline: 2px solid #8b5cf6; min-width: 12ch; z-index: 1; }
